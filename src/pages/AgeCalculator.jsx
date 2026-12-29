@@ -4,18 +4,29 @@ import { parseDate, todayMidnight, diffYMD, totalDays, fmt } from '../utils/date
 import ShareBar from '../components/ShareBar.jsx';
 import ResultGrid from '../components/ResultGrid.jsx';
 import Faq from '../components/Faq.jsx';
+import { Helmet } from 'react-helmet-async';
 
 const faqs = [
-  { q: 'How is my exact age calculated?',
-    a: 'The calculator finds full years, then months, then remaining days.' },
-  { q: 'What if I leave the "age as on" field empty?',
-    a: "It uses today's date automatically." },
-  { q: 'Can I find my age on a future date?',
-    a: 'Yes — enter any future date in the "Age as on" field.' },
-  { q: 'Does it work for people born on 29 February?',
-    a: 'Yes, leap years are handled correctly.' },
-  { q: 'Is this tool free?',
-    a: 'Yes — PKR 0, no signup.' },
+  {
+    q: 'How is my exact age calculated?',
+    a: 'The calculator finds full years, then months, then remaining days.'
+  },
+  {
+    q: 'What if I leave the "age as on" field empty?',
+    a: "It uses today's date automatically."
+  },
+  {
+    q: 'Can I find my age on a future date?',
+    a: 'Yes — enter any future date in the "Age as on" field.'
+  },
+  {
+    q: 'Does it work for people born on 29 February?',
+    a: 'Yes, leap years are handled correctly.'
+  },
+  {
+    q: 'Is this tool free?',
+    a: 'Yes — PKR 0, no signup.'
+  },
 ];
 
 export default function AgeCalculator() {
@@ -43,7 +54,13 @@ export default function AgeCalculator() {
     : '';
 
   return (
+
     <section className="page active">
+      <Helmet>
+        <title>Age Calculator - Calculate Exact Age from DOB Free</title>
+        <meta name="description" content="Calculate your exact age in years, months and days. Free age calculator with custom 'age as on' date." />
+        <link rel="canonical" href="https://age-calculator-ten-kohl.vercel.app/#/age-calculator" />
+      </Helmet>
       <Link to="/" className="back-link">← All tools</Link>
       <h1>Age Calculator</h1>
       <p className="lede">

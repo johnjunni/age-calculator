@@ -4,18 +4,29 @@ import { parseDate, todayMidnight, longDate, weekdayName } from '../utils/dateHe
 import ShareBar from '../components/ShareBar.jsx';
 import ResultGrid from '../components/ResultGrid.jsx';
 import Faq from '../components/Faq.jsx';
+import { Helmet } from 'react-helmet-async';
 
 const faqs = [
-  { q: 'What happens if my birthday is today?',
-    a: 'The tool detects it and shows a special "Happy Birthday!" message with 0 days remaining.' },
-  { q: 'Does it count the birthday day itself?',
-    a: 'The countdown shows full days remaining. If the birthday is tomorrow, it shows 1 day.' },
-  { q: 'How does it handle 29 February birthdays?',
-    a: 'In non-leap years the countdown targets 1 March, the standard convention.' },
-  { q: 'Can I share my countdown with friends?',
-    a: 'Yes. Use the WhatsApp, Facebook, Twitter or Copy buttons below the result.' },
-  { q: 'Is this countdown free?',
-    a: 'Yes — completely free, PKR 0.' },
+  {
+    q: 'What happens if my birthday is today?',
+    a: 'The tool detects it and shows a special "Happy Birthday!" message with 0 days remaining.'
+  },
+  {
+    q: 'Does it count the birthday day itself?',
+    a: 'The countdown shows full days remaining. If the birthday is tomorrow, it shows 1 day.'
+  },
+  {
+    q: 'How does it handle 29 February birthdays?',
+    a: 'In non-leap years the countdown targets 1 March, the standard convention.'
+  },
+  {
+    q: 'Can I share my countdown with friends?',
+    a: 'Yes. Use the WhatsApp, Facebook, Twitter or Copy buttons below the result.'
+  },
+  {
+    q: 'Is this countdown free?',
+    a: 'Yes — completely free, PKR 0.'
+  },
 ];
 
 export default function BirthdayCountdown() {
@@ -70,6 +81,11 @@ export default function BirthdayCountdown() {
 
   return (
     <section className="page active">
+      <Helmet>
+        <title>Birthday Countdown - Days Until My Birthday</title>
+        <meta name="description" content="Find out how many days are left until your next birthday. Free countdown with weekday, age turning and progress bar." />
+        <link rel="canonical" href="https://age-calculator-ten-kohl.vercel.app/#/birthday-countdown" />
+      </Helmet>
       <Link to="/" className="back-link">← All tools</Link>
       <h1>Birthday Countdown</h1>
       <p className="lede">

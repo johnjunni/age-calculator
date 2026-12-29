@@ -6,18 +6,29 @@ import {
 import ShareBar from '../components/ShareBar.jsx';
 import ResultGrid from '../components/ResultGrid.jsx';
 import Faq from '../components/Faq.jsx';
+import { Helmet } from 'react-helmet-async';
 
 const faqs = [
-  { q: 'What is the difference between this and the Age Calculator?',
-    a: "This converter uses today's date automatically. The Age Calculator lets you choose a custom 'age as on' date." },
-  { q: 'Does it show my age in weeks?',
-    a: 'Yes. The result includes total weeks and total days lived.' },
-  { q: 'Can I use this for official forms?',
-    a: 'Yes. The calculation is day-accurate and matches the standard method used on official documents.' },
-  { q: 'Why do I need to know my birth weekday?',
-    a: 'Many application forms ask for the day of the week you were born. This tool gives it instantly.' },
-  { q: 'Is the tool free?',
-    a: 'Yes — completely free, PKR 0, no account needed.' },
+  {
+    q: 'What is the difference between this and the Age Calculator?',
+    a: "This converter uses today's date automatically. The Age Calculator lets you choose a custom 'age as on' date."
+  },
+  {
+    q: 'Does it show my age in weeks?',
+    a: 'Yes. The result includes total weeks and total days lived.'
+  },
+  {
+    q: 'Can I use this for official forms?',
+    a: 'Yes. The calculation is day-accurate and matches the standard method used on official documents.'
+  },
+  {
+    q: 'Why do I need to know my birth weekday?',
+    a: 'Many application forms ask for the day of the week you were born. This tool gives it instantly.'
+  },
+  {
+    q: 'Is the tool free?',
+    a: 'Yes — completely free, PKR 0, no account needed.'
+  },
 ];
 
 export default function DobToAge() {
@@ -48,6 +59,11 @@ export default function DobToAge() {
 
   return (
     <section className="page active">
+      <Helmet>
+        <title>Age in Days, Hours, Minutes &amp; Seconds - Live Counter</title>
+        <meta name="description" content="See your age in total days, hours, minutes and live seconds. Free life-in-numbers calculator." />
+        <link rel="canonical" href="https://age-calculator-ten-kohl.vercel.app/#/age-in-days" />
+      </Helmet>
       <Link to="/" className="back-link">← All tools</Link>
       <h1>Date of Birth to Age Converter</h1>
       <p className="lede">

@@ -4,18 +4,29 @@ import { parseDate, weekdayName, fmt } from '../utils/dateHelpers.js';
 import ShareBar from '../components/ShareBar.jsx';
 import ResultGrid from '../components/ResultGrid.jsx';
 import Faq from '../components/Faq.jsx';
+import { Helmet } from 'react-helmet-async';
 
 const faqs = [
-  { q: 'How is the total number of days calculated?',
-    a: 'The calculator finds the exact number of calendar days between your date of birth and the current moment, accounting for leap years.' },
-  { q: 'Does the counter update in real time?',
-    a: 'Yes. The seconds value refreshes every second while you are on this page.' },
-  { q: 'Can I see how many hours I have been alive?',
-    a: 'Yes. The result shows total hours, total minutes and total seconds.' },
-  { q: 'Does it account for my time of birth?',
-    a: 'No. The calculation starts at midnight on your date of birth. Results are accurate to within 24 hours.' },
-  { q: 'Is this tool free to use?',
-    a: 'Yes — completely free, PKR 0, no signup.' },
+  {
+    q: 'How is the total number of days calculated?',
+    a: 'The calculator finds the exact number of calendar days between your date of birth and the current moment, accounting for leap years.'
+  },
+  {
+    q: 'Does the counter update in real time?',
+    a: 'Yes. The seconds value refreshes every second while you are on this page.'
+  },
+  {
+    q: 'Can I see how many hours I have been alive?',
+    a: 'Yes. The result shows total hours, total minutes and total seconds.'
+  },
+  {
+    q: 'Does it account for my time of birth?',
+    a: 'No. The calculation starts at midnight on your date of birth. Results are accurate to within 24 hours.'
+  },
+  {
+    q: 'Is this tool free to use?',
+    a: 'Yes — completely free, PKR 0, no signup.'
+  },
 ];
 
 export default function AgeInDays() {
@@ -63,6 +74,11 @@ export default function AgeInDays() {
 
   return (
     <section className="page active">
+      <Helmet>
+        <title>Date of Birth to Age Converter - Free Online</title>
+        <meta name="description" content="Convert your date of birth to current age instantly. Shows age in years, months, days, weeks and birth weekday." />
+        <link rel="canonical" href="https://age-calculator-ten-kohl.vercel.app/#/dob-to-age" />
+      </Helmet>
       <Link to="/" className="back-link">← All tools</Link>
       <h1>Age in Days / Hours Calculator</h1>
       <p className="lede">

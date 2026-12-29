@@ -6,18 +6,29 @@ import {
 import ShareBar from '../components/ShareBar.jsx';
 import ResultGrid from '../components/ResultGrid.jsx';
 import Faq from '../components/Faq.jsx';
+import { Helmet } from 'react-helmet-async';
 
 const faqs = [
-  { q: 'Are both start and end dates included in the count?',
-    a: 'No. The calculator returns the number of days between the two dates. For an inclusive count, add 1.' },
-  { q: 'Does it count working days?',
-    a: 'Yes. It shows Monday-to-Friday days. Public holidays are not deducted.' },
-  { q: 'What if the end date is before the start date?',
-    a: 'The calculator automatically swaps the dates and shows the correct positive difference.' },
-  { q: 'Can I use this for calculating my total work experience?',
-    a: 'Yes. Enter your joining date and last working day to see your experience in years and months.' },
-  { q: 'Is the date difference tool free?',
-    a: 'Yes — completely free, PKR 0, no registration required.' },
+  {
+    q: 'Are both start and end dates included in the count?',
+    a: 'No. The calculator returns the number of days between the two dates. For an inclusive count, add 1.'
+  },
+  {
+    q: 'Does it count working days?',
+    a: 'Yes. It shows Monday-to-Friday days. Public holidays are not deducted.'
+  },
+  {
+    q: 'What if the end date is before the start date?',
+    a: 'The calculator automatically swaps the dates and shows the correct positive difference.'
+  },
+  {
+    q: 'Can I use this for calculating my total work experience?',
+    a: 'Yes. Enter your joining date and last working day to see your experience in years and months.'
+  },
+  {
+    q: 'Is the date difference tool free?',
+    a: 'Yes — completely free, PKR 0, no registration required.'
+  },
 ];
 
 export default function DateDifference() {
@@ -58,6 +69,11 @@ export default function DateDifference() {
 
   return (
     <section className="page active">
+      <Helmet>
+        <title>Date Difference Calculator - Days Between Dates</title>
+        <meta name="description" content="Calculate days, weeks, months, working days and weekend days between any two dates. Free date difference calculator." />
+        <link rel="canonical" href="https://age-calculator-ten-kohl.vercel.app/#/date-difference" />
+      </Helmet>
       <Link to="/" className="back-link">← All tools</Link>
       <h1>Date Difference Calculator</h1>
       <p className="lede">

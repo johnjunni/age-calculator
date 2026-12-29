@@ -1,0 +1,9 @@
+# robots.txt for Age & Date Calculators
+User-agent: *
+Allow: /
+
+# Block nothing — all calculators are public
+Disallow:
+
+# Sitemap
+Sitemap: https://age-calculator-ten-kohl.vercel.app/sitemap.xml
